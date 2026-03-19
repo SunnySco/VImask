@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vimask"
+version = "0.1.0"
+description = "Interactive 2D pixel mask editor for astronomical FITS images"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.6",
+    "pyqtgraph>=0.13",
+    "astropy>=5.3",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-qt>=4.2", "pytest-cov>=4.0"]
+
+[project.scripts]
+vimask = "vimask.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
